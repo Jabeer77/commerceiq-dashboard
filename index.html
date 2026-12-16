@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="E-Commerce Analytics Dashboard for tracking orders, revenue and business performance."
+    />
+
+    <title>CommerceIQ | Analytics Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:," />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <a href="#overview" class="sidebar__brand" data-section="overview">
+          <span class="sidebar__logo">◈</span>
+          <span>CommerceIQ</span>
+        </a>
+
+        <nav class="sidebar__nav" aria-label="Main navigation">
+          <p class="sidebar__label">MENU</p>
+
+          <a
+            href="#overview"
+            class="sidebar__link sidebar__link--active"
+            data-section="overview"
+            aria-current="page"
+          >
+            <span aria-hidden="true">▦</span>
+            Overview
+          </a>
+
+          <a href="#orders" class="sidebar__link" data-section="orders">
+            <span aria-hidden="true">▤</span>
+            Orders
+          </a>
+
+          <a href="#products" class="sidebar__link" data-section="products">
+            <span aria-hidden="true">□</span>
+            Products
+          </a>
+
+          <a href="#customers" class="sidebar__link" data-section="customers">
+            <span aria-hidden="true">♙</span>
+            Customers
+          </a>
+
+          <a href="#analytics" class="sidebar__link" data-section="analytics">
+            <span aria-hidden="true">▥</span>
+            Analytics
+          </a>
+        </nav>
+
+        <div class="sidebar__bottom">
+          <a href="#settings" class="sidebar__link" data-action="settings">
+            <span aria-hidden="true">⚙</span>
+            Settings
+          </a>
+
+          <a href="#help" class="sidebar__link" data-action="help">
+            <span aria-hidden="true">?</span>
+            Help Center
+          </a>
+
+          <div class="sidebar__footer">
+            <span class="sidebar__avatar">JF</span>
+            <div>
+              <p>Jabeer Farooqi</p>
+              <small>Administrator</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content" id="overview">
+        <!-- Header -->
+        <header class="topbar">
+          <div class="topbar__left">
+            <button
+              class="mobile-menu-toggle"
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >
+              ☰
+            </button>
+
+            <div>
+              <p class="topbar__breadcrumb" id="page-breadcrumb">
+                Dashboard / Overview
+              </p>
+              <h1 id="page-title">Overview</h1>
+            </div>
+          </div>
+
+          <div class="topbar__actions">
+            <button
+              class="button button--secondary"
+              id="export-btn"
+              type="button"
+            >
+              ↓ Export Report
+            </button>
+
+            <button
+              class="topbar__notification"
+              type="button"
+              aria-label="Notifications"
+              id="notification-btn"
+            >
+              ♧
+            </button>
+          </div>
+        </header>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-state" hidden>
+          <div class="loading-spinner"></div>
+          <p>Loading dashboard data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="error-state" role="alert" hidden>
+          <strong>Something went wrong</strong>
+          <p id="error-message">Unable to load dashboard data.</p>
+
+          <button id="retry-btn" class="button button--primary" type="button">
+            Try Again
+          </button>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content" id="dashboard-content">
+          <!-- Overview Heading -->
+          <section class="section-heading">
+            <div>
+              <h2>Business Overview</h2>
+              <p>Monitor your store's performance and activity.</p>
+            </div>
+            <!-- date filter -->
+            <select
+              class="date-filter"
+              id="date-range-select"
+              aria-label="Select dashboard date range"
+            >
+              <option value="7">Last 7 Days</option>
+              <option value="30" selected>Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+              <option value="all">All Time</option>
+            </select>
+          </section>
+
+          <!-- Statistics -->
+          <section class="stats-grid" aria-label="Business statistics">
+            <article class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Total Revenue</span>
+                <span class="stat-card__icon">↗</span>
+              </div>
+              <h3 class="stat-card__value" id="total-revenue">$0.00</h3>
+              <p class="stat-card__note">Last 30 days</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Completed Orders</span>
+                <span class="stat-card__icon">▤</span>
+              </div>
+              <h3 class="stat-card__value" id="completed-orders">0</h3>
+              <p class="stat-card__note">Successfully completed</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Average Order Value</span>
+                <span class="stat-card__icon">◎</span>
+              </div>
+              <h3 class="stat-card__value" id="average-order-value">$0.00</h3>
+              <p class="stat-card__note">Per completed order</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Product Categories</span>
+                <span class="stat-card__icon">◫</span>
+              </div>
+              <h3 class="stat-card__value" id="total-categories">0</h3>
+              <p class="stat-card__note">Categories with orders</p>
+            </article>
+          </section>
+
+          <!-- Analytics -->
+          <section
+            class="analytics-grid"
+            id="analytics"
+            aria-label="Business analytics"
+          >
+            <article class="analytics-card">
+              <div class="card-heading">
+                <div>
+                  <h3>Revenue Overview</h3>
+                  <p>Revenue performance over time</p>
+                </div>
+
+                <div class="card-menu-wrapper">
+                  <button
+                    class="card-menu"
+                    id="revenue-menu-button"
+                    type="button"
+                    aria-label="Revenue options"
+                    aria-expanded="false"
+                    aria-controls="revenue-menu"
+                  >
+                    •••
+                  </button>
+
+                  <div class="card-dropdown" id="revenue-menu" hidden>
+                    <button type="button" data-chart-action="refresh">
+                      ↻ Refresh Chart
+                    </button>
+
+                    <button type="button" data-chart-action="download">
+                      ↓ Download Chart Data
+                    </button>
+
+                    <button type="button" data-chart-action="details">
+                      ◉ View Details
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-placeholder" id="revenue-chart">
+                <p>Revenue chart will appear here.</p>
+              </div>
+            </article>
+
+            <article class="analytics-card">
+              <div class="card-heading">
+                <div>
+                  <h3>Category Performance</h3>
+                  <p>Revenue by product category</p>
+                </div>
+              </div>
+
+              <div class="category-list" id="category-breakdown">
+                <p>Category breakdown will appear here.</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- Products Section -->
+          <section class="orders-section dashboard-section" id="products">
+            <div class="card-heading">
+              <div>
+                <h3>Products Overview</h3>
+                <p>Explore product category performance.</p>
+              </div>
+            </div>
+
+            <div id="products-content">
+              <p>Product analytics will appear here.</p>
+            </div>
+          </section>
+
+          <!-- Customers Section -->
+          <section class="orders-section dashboard-section" id="customers">
+            <div class="card-heading">
+              <div>
+                <h3>Customers Overview</h3>
+                <p>Understand your customer activity.</p>
+              </div>
+            </div>
+
+            <div id="customers-content">
+              <p>Customer analytics will appear here.</p>
+            </div>
+          </section>
+
+          <!-- Recent Orders -->
+          <section class="orders-section" id="orders">
+            <div class="card-heading">
+              <div>
+                <h3>Recent Orders</h3>
+                <p>Search, filter and manage store transactions</p>
+              </div>
+
+              <button
+                class="button button--secondary"
+                id="clear-filters"
+                type="button"
+              >
+                Clear Filters
+              </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="orders-toolbar">
+              <input
+                type="search"
+                id="order-search"
+                placeholder="Search order ID or customer..."
+                aria-label="Search orders"
+              />
+
+              <select id="status-filter" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+
+              <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <p class="orders-count" id="orders-count"></p>
+
+            <div class="table-wrapper">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+
+                <tbody id="orders-table-body">
+                  <tr>
+                    <td colspan="6">Loading orders...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div
+      class="modal"
+      id="settings-modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+    >
+      <div class="modal__content settings-modal">
+        <button
+          class="modal__close"
+          type="button"
+          data-close-modal
+          aria-label="Close settings"
+        >
+          &times;
+        </button>
+
+        <div class="settings-header">
+          <div class="settings-header__icon">⚙</div>
+          <div>
+            <span>PERSONALIZATION</span>
+            <h2 id="settings-title">Dashboard Settings</h2>
+            <p>Manage your CommerceIQ preferences.</p>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Appearance</h3>
+
+          <label class="settings-option">
+            <div class="settings-option__icon">▤</div>
+            <div class="settings-option__content">
+              <strong>Compact Mode</strong>
+              <small>Reduce spacing in dashboard tables.</small>
+            </div>
+            <input type="checkbox" id="compact-mode" />
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>Notifications</h3>
+
+          <label class="settings-option">
+            <div class="settings-option__icon">♧</div>
+            <div class="settings-option__content">
+              <strong>Enable Notifications</strong>
+              <small>Allow dashboard notification messages.</small>
+            </div>
+            <input type="checkbox" id="notifications-enabled" checked />
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button
+            class="button button--secondary"
+            id="reset-settings"
+            type="button"
+          >
+            Reset Defaults
+          </button>
+          <button
+            class="button button--primary"
+            id="save-settings"
+            type="button"
+          >
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Help Center Modal -->
+    <!-- Help Center Modal -->
+    <div
+      class="modal"
+      id="help-modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-title"
+    >
+      <div class="modal__content help-modal">
+        <button
+          class="modal__close"
+          type="button"
+          data-close-modal
+          aria-label="Close help center"
+        >
+          &times;
+        </button>
+
+        <div class="help-header">
+          <div class="help-header__icon">?</div>
+          <span class="help-header__label">SUPPORT CENTER</span>
+          <h2 id="help-title">How can we help you?</h2>
+          <p>Find helpful information about your CommerceIQ dashboard.</p>
+        </div>
+
+        <div class="help-layout">
+          <!-- LEFT COLUMN -->
+          <div class="help-main">
+            <h3>Getting Started</h3>
+
+            <div class="help-card">
+              <span class="help-card__icon">01</span>
+              <div>
+                <strong>Dashboard Overview</strong>
+                <p>
+                  Understand revenue, completed orders and business statistics.
+                </p>
+              </div>
+            </div>
+
+            <div class="help-card">
+              <span class="help-card__icon">02</span>
+              <div>
+                <strong>Revenue Analytics</strong>
+                <p>Explore revenue trends and compare category performance.</p>
+              </div>
+            </div>
+
+            <div class="help-card">
+              <span class="help-card__icon">03</span>
+              <div>
+                <strong>Order Management</strong>
+                <p>
+                  Search transactions, apply filters and export CSV records.
+                </p>
+              </div>
+            </div>
+
+            <div class="help-card">
+              <span class="help-card__icon">04</span>
+              <div>
+                <strong>Customers & Products</strong>
+                <p>Review customer activity and category-level performance.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <aside class="help-sidebar">
+            <div class="help-sidebar__block">
+              <span class="help-sidebar__eyebrow">QUICK GUIDE</span>
+              <h3>Using CommerceIQ</h3>
+              <p>
+                Follow these simple steps to get useful insights from your store
+                data.
+              </p>
+
+              <ul>
+                <li>Check your dashboard statistics.</li>
+                <li>Review revenue and category charts.</li>
+                <li>Filter orders by status or category.</li>
+                <li>Export filtered records as CSV.</li>
+              </ul>
+            </div>
+
+            <div class="help-contact">
+              <div class="help-contact__icon">?</div>
+              <h3>Need assistance?</h3>
+              <p>
+                For project-related questions, contact your internship
+                supervisor.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <p class="help-version">CommerceIQ · Dashboard Help Guide</p>
+      </div>
+    </div>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- JavaScript -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
